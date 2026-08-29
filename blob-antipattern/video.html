@@ -1,0 +1,215 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Blobs don't belong in tables</title>
+<style>
+:root{
+  --ocean:#0E2A38; --gold:#C8AF85; --cream:#F6F2EE; --sage:#A6B199; --aqua:#3AD9B7;
+  --ink:#081b26;
+}
+*{box-sizing:border-box; margin:0; padding:0}
+html,body{width:1280px;height:720px;overflow:hidden;background:var(--ocean);
+  font-family:'Montserrat',sans-serif;color:var(--cream)}
+#stage{position:relative;width:1280px;height:720px}
+.act{position:absolute;inset:0;opacity:0;pointer-events:none}
+.k{font-family:'Montserrat';font-weight:300;letter-spacing:.14em;text-transform:uppercase}
+.mono{font-family:'JetBrains Mono','DejaVu Sans Mono',monospace}
+.gold{color:var(--gold)} .aqua{color:var(--aqua)} .sage{color:var(--sage)}
+
+/* ─ act 1: hero ─ */
+#a1 .photo{position:absolute;left:80px;top:120px;width:640px;height:360px;border-radius:10px;
+  background:url('file:///mnt/projects/dev/ring-quest/out/frames/IMG_5811.png') center/cover;
+  box-shadow:0 24px 70px #0009}
+#a1 h1{position:absolute;left:80px;top:48px;font-size:40px;font-weight:300;letter-spacing:.06em}
+#a1 .chips{position:absolute;left:760px;top:130px;width:440px;display:flex;flex-direction:column;gap:14px}
+.chip{border:1px solid #2a4a5c;border-left:3px solid var(--gold);border-radius:8px;
+  padding:12px 18px;font-size:19px;background:#10303f;opacity:0;transform:translateX(24px)}
+.chip b{color:var(--gold);font-weight:500}
+.chip .lbl{font-size:11px;letter-spacing:.22em;color:var(--sage);text-transform:uppercase;display:block;margin-bottom:3px}
+
+/* ─ act 2: marshalling ─ */
+#a2 h2,#a3 h2,#a4 h2{position:absolute;left:80px;top:48px;font-size:34px;font-weight:300;letter-spacing:.05em}
+#a2 .photo{position:absolute;left:80px;top:150px;width:300px;height:169px;border-radius:8px;
+  background:url('file:///mnt/projects/dev/ring-quest/out/frames/IMG_5811.png') center/cover}
+#a2 .hex{position:absolute;left:80px;top:350px;width:490px;height:250px;overflow:hidden;
+  font-size:15px;line-height:1.85;color:var(--sage);word-break:break-all}
+#a2 .hex .hl{color:var(--gold)}
+#a2 .arrow{position:absolute;left:600px;top:400px;font-size:44px;color:var(--aqua);opacity:0}
+#a2 .sql{position:absolute;left:672px;top:150px;width:530px;background:var(--ink);border:1px solid #2a4a5c;
+  border-radius:10px;padding:22px 26px;font-size:16.5px;line-height:1.75}
+#a2 .sql .kw{color:var(--aqua)} #a2 .sql .str{color:var(--gold)}
+#a2 .pagenote{position:absolute;left:672px;top:435px;width:530px;font-size:20px;line-height:1.6;
+  border-left:3px solid var(--gold);padding-left:18px;opacity:0}
+#a2 .pagenote b{color:var(--gold);font-weight:600}
+
+/* ─ act 3: pain ─ */
+#a3 .counter{position:absolute;left:80px;top:135px;font-size:64px;font-weight:200}
+#a3 .counter small{font-size:22px;color:var(--sage);letter-spacing:.1em}
+#a3 .bp{position:absolute;left:80px;top:280px;width:520px}
+#a3 .bp .lbl{font-size:12px;letter-spacing:.22em;color:var(--sage);text-transform:uppercase;margin-bottom:8px}
+#a3 .bar{height:44px;border:1px solid #2a4a5c;border-radius:8px;overflow:hidden;display:flex}
+#a3 .bar .img{background:var(--gold);width:0%}
+#a3 .bar .hot{background:var(--aqua);width:22%}
+#a3 .legend{margin-top:8px;font-size:14px;color:var(--sage)}
+#a3 .legend i{display:inline-block;width:11px;height:11px;border-radius:2px;margin:0 6px 0 14px}
+#a3 .stat{position:absolute;left:80px;width:1120px;font-size:23px;line-height:1.55;opacity:0}
+#a3 .stat b{color:var(--gold);font-weight:600}
+#a3 .stat .big{color:var(--aqua);font-weight:500}
+#a3 .s1{top:430px} #a3 .s2{top:505px} #a3 .s3{top:580px}
+
+/* ─ act 4: right pattern ─ */
+#a4 .tbl{position:absolute;left:80px;top:170px;width:560px;background:var(--ink);border:1px solid #2a4a5c;
+  border-radius:10px;padding:20px 24px;font-size:16px;line-height:1.8}
+#a4 .tbl .hdr{color:var(--sage);letter-spacing:.18em;font-size:11px;text-transform:uppercase;margin-bottom:8px}
+#a4 .tbl .kw{color:var(--aqua)} #a4 .tbl .gold2{color:var(--gold)}
+#a4 .bucket{position:absolute;left:760px;top:170px;width:440px;height:230px;border:1.5px dashed var(--gold);
+  border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+#a4 .bucket .glyph{font-size:54px}
+#a4 .bucket .t{font-size:20px;letter-spacing:.12em;font-weight:300}
+#a4 .bucket .imgmini{width:150px;height:84px;border-radius:6px;
+  background:url('file:///mnt/projects/dev/ring-quest/out/frames/IMG_5811.png') center/cover;
+  opacity:0;transform:scale(.3) translateY(-200px)}
+#a4 .cost{position:absolute;left:80px;top:470px;width:1120px;display:flex;gap:22px;opacity:0}
+#a4 .card{flex:1;border-radius:10px;padding:20px 24px;font-size:19px;line-height:1.6}
+#a4 .bad{background:#3a1f22;border:1px solid #6b3a3a}
+#a4 .good{background:#123a33;border:1px solid var(--aqua)}
+#a4 .card .h{font-size:12px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:6px;color:var(--sage)}
+#a4 .card b{font-weight:600}
+
+/* ─ act 5: payoff ─ */
+#a5{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px}
+#a5 .line{font-size:42px;font-weight:200;letter-spacing:.04em;text-align:center;line-height:1.4}
+#a5 .line b{color:var(--gold);font-weight:400}
+#a5 img{width:420px;margin-top:14px}
+#a5 .url{font-size:16px;letter-spacing:.3em;color:var(--sage)}
+.rule{position:absolute;left:80px;top:100px;width:220px;height:2px;background:var(--gold)}
+</style></head><body>
+<div id="stage">
+
+<div class="act" id="a1">
+  <h1>One photo. <span class="gold">4.97&nbsp;MB.</span> A sensor array's worth of data.</h1>
+  <div class="rule" style="top:104px"></div>
+  <div class="photo"></div>
+  <div class="chips">
+    <div class="chip c1"><span class="lbl">Captured</span><b>28 Jun 2026 20:39</b> · Rust, DE</div>
+    <div class="chip c2"><span class="lbl">GPS + compass</span><b>48.2614°N 7.7402°E</b> · alt 169 m · facing SSE</div>
+    <div class="chip c3"><span class="lbl">Embedded sensor depth</span>subject spans <b>0.37 – 2.2 m</b> from the lens</div>
+    <div class="chip c4"><span class="lbl">The question</span>where do these <b>4,971,658 bytes</b> live?</div>
+  </div>
+</div>
+
+<div class="act" id="a2">
+  <h2>The tempting mistake: <span class="gold">marshal it into SQL Server</span></h2>
+  <div class="rule"></div>
+  <div class="photo"></div>
+  <div class="hex mono" id="hexstream"></div>
+  <div class="arrow">→</div>
+  <div class="sql mono">
+    <span class="kw">CREATE TABLE</span> dbo.Photos (<br>
+    &nbsp;&nbsp;PhotoId&nbsp;&nbsp;<span class="kw">BIGINT IDENTITY</span>,<br>
+    &nbsp;&nbsp;TakenAt&nbsp;&nbsp;<span class="kw">DATETIME2</span>,<br>
+    &nbsp;&nbsp;ImgData&nbsp;&nbsp;<span class="kw">VARBINARY(MAX)</span>&nbsp;<span class="str">-- ⚠ 4.97 MB per row</span><br>
+    );<br><br>
+    <span class="kw">INSERT INTO</span> dbo.Photos (TakenAt, ImgData)<br>
+    <span class="kw">VALUES</span> (<span class="str">'2026-06-28 20:39'</span>, <span class="str">0x00000030667479706865696300…</span>);
+  </div>
+  <div class="pagenote">SQL Server stores this as <b>607 LOB pages</b> of 8 KB each —
+    chained off the row, read through the <b>same buffer pool</b> as your transactions.</div>
+</div>
+
+<div class="act" id="a3">
+  <h2>Now scale it: <span class="gold">a million users' photos</span></h2>
+  <div class="rule"></div>
+  <div class="counter mono"><span id="cnt">0</span><small> PHOTOS</small> &nbsp;·&nbsp; <span class="gold" id="tb">0.0</span><small> TB TABLE</small></div>
+  <div class="bp">
+    <div class="lbl">Buffer pool under image reads</div>
+    <div class="bar"><div class="img" id="imgbar"></div><div class="hot" id="hotbar"></div></div>
+    <div class="legend"><i style="background:var(--gold)"></i>image LOB pages <i style="background:var(--aqua)"></i>your actual hot data</div>
+  </div>
+  <div class="stat s1">One gallery page (100 photos) = <b>60,689 random 8-KB reads</b> ≈ <b>497 MB</b> through the buffer pool.</div>
+  <div class="stat s2">At a 7,500-IOPS tier that is <span class="big">~8 seconds of pure IO</span> — for <b>one user</b>. Every concurrent user queues behind it.</div>
+  <div class="stat s3">And every full backup, every HA replica, every restore now drags the <b>whole 5 TB</b> with it.</div>
+</div>
+
+<div class="act" id="a4">
+  <h2>The pattern that scales: <span class="gold">object storage + a skinny table</span></h2>
+  <div class="rule"></div>
+  <div class="tbl mono">
+    <div class="hdr">dbo.Photos — now 8 KB a row, fully indexable</div>
+    PhotoId&nbsp;&nbsp;&nbsp;<span class="kw">BIGINT</span><br>
+    TakenAt&nbsp;&nbsp;&nbsp;<span class="kw">DATETIME2</span><br>
+    Lat, Lon&nbsp;&nbsp;<span class="kw">FLOAT</span>&nbsp;&nbsp;<span class="gold2">-- 48.2614, 7.7402</span><br>
+    AltM&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">FLOAT</span>&nbsp;&nbsp;<span class="gold2">-- 169</span><br>
+    DepthMin/Max&nbsp;<span class="kw">FLOAT</span>&nbsp;<span class="gold2">-- the spatial data, queryable</span><br>
+    BlobUrl&nbsp;&nbsp;&nbsp;<span class="kw">VARCHAR</span>&nbsp;<span class="gold2">-- https://…/img_5811.heic</span>
+  </div>
+  <div class="bucket">
+    <div class="glyph">🪣</div>
+    <div class="imgmini" id="flyimg"></div>
+    <div class="t k">OBJECT&nbsp;STORAGE&nbsp;+&nbsp;CDN</div>
+    <div class="sage" style="font-size:15px">the bytes live here — streamed, cached, versioned</div>
+  </div>
+  <div class="cost" id="cost">
+    <div class="card bad"><div class="h">5 TB inside the database</div><b>~$575 / month</b> at ~$0.115/GB —
+      before backups &amp; replicas multiply it. Plus the IO tax on every query.</div>
+    <div class="card good"><div class="h">5 TB in blob storage (hot tier)</div><b class="aqua">~$90 / month</b> at ~$0.018/GB.
+      DB reads shrink to <b>8 KB rows</b>; a CDN serves the pixels.</div>
+  </div>
+</div>
+
+<div class="act" id="a5">
+  <div class="line"><b>Databases index facts.</b><br>Object stores hold bytes.</div>
+  <img src="file:///mnt/projects/dev/video-creation/brand/assets/rtd-logo-cream-transparent.png">
+  <div class="url k">realtimedata.ai</div>
+</div>
+
+</div>
+<script>
+const HEX = "000000306674797068656963000000006d6966314d6948424d6948454d69507230".repeat(40);
+const $ = q => document.querySelector(q);
+const ease = t => .5 - .5 * Math.cos(Math.PI * Math.min(Math.max(t, 0), 1));
+
+// timeline (seconds): act windows with 0.4s crossfades
+const ACTS = [["#a1",0,5.2],["#a2",5.2,12.2],["#a3",12.2,19.6],["#a4",19.6,26.4],["#a5",26.4,30.5]];
+let t0 = null;
+function frame(now){
+  if(!t0) t0 = now;
+  const t = (now - t0) / 1000;
+  for(const [id,a,b] of ACTS){
+    const el = $(id);
+    el.style.opacity = Math.min(ease((t - a) / .45), ease((b - t) / .45));
+  }
+  // act1 chips
+  [".c1",".c2",".c3",".c4"].forEach((c,i)=>{
+    const e = ease((t - (0.9 + i * .85)) / .5);
+    const el = $("#a1 "+c); el.style.opacity = e; el.style.transform = `translateX(${24*(1-e)}px)`;
+  });
+  // act2 hex stream + arrow + note
+  if(t > 5.2 && t < 12.4){
+    const n = Math.floor(ease((t - 5.7) / 3.2) * HEX.length);
+    $("#hexstream").innerHTML = "<span class='hl'>" + HEX.slice(0, Math.min(n, 64)) + "</span>" + HEX.slice(64, n);
+    $("#a2 .arrow").style.opacity = ease((t - 6.4) / .5);
+    $("#a2 .pagenote").style.opacity = ease((t - 9.2) / .6);
+  }
+  // act3 counters + buffer bar + stats
+  if(t > 12.2 && t < 19.8){
+    const p = ease((t - 12.6) / 2.2);
+    $("#cnt").textContent = Math.floor(p * 1_000_000).toLocaleString();
+    $("#tb").textContent = (p * 4.97).toFixed(1);
+    $("#imgbar").style.width = (p * 74) + "%";
+    $("#hotbar").style.width = (22 - p * 16) + "%";
+    $("#a3 .s1").style.opacity = ease((t - 14.4) / .5);
+    $("#a3 .s2").style.opacity = ease((t - 16.0) / .5);
+    $("#a3 .s3").style.opacity = ease((t - 17.6) / .5);
+  }
+  // act4 flying image into bucket + cost cards
+  if(t > 19.6 && t < 26.6){
+    const e = ease((t - 20.4) / 1.0);
+    const f = $("#flyimg");
+    f.style.opacity = e;
+    f.style.transform = `scale(${.3 + .7 * e}) translateY(${-200 * (1 - e)}px)`;
+    $("#cost").style.opacity = ease((t - 22.6) / .7);
+  }
+  if(t < 31) requestAnimationFrame(frame);
+  else document.title = "DONE";
+}
+window.addEventListener('load', () => setTimeout(() => requestAnimationFrame(frame), 800));
+</script>
+</body></html>
